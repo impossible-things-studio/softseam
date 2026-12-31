@@ -1,0 +1,12 @@
+{
+  "name": "softseam",
+  "version": "0.1.0",
+  "description": "Rocks, props and ground that grow together, live. For three.js WebGPU.",
+  "type": "module",
+  "main": "src/softseam.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "dev": "vite --port 5210 --strictPort --host 127.0.0.1", "test": "node test/check.js" },
+  "peerDependencies": { "three": ">=0.187.0" },
+  "devDependencies": { "three": "0.187.0", "vite": "8.3.4" }
+}

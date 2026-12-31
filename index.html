@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>softseam: rocks and ground that grow together</title>
+<meta name="description" content="Rocks, props and ground that grow together where they touch, live, for three.js WebGPU. Drag a stone and see.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<link rel="stylesheet" href="./demo/style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js", "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<header><h1>softseam</h1><p>Drag a stone. The ground follows.</p><a href="https://github.com/impossible-things-studio/softseam">Source on GitHub</a></header>
+<p id="note" role="status">Cutting stones</p>
+<div class="bar">
+	<div role="group" aria-label="Joints"><button data-join="0">Separate</button><button data-join="1">Grown together</button></div>
+	<div role="group" aria-label="Place"><button data-place="snow">Snow</button><button data-place="shore">Shore</button><button data-place="moss">Moss</button></div>
+	<label><span id="what">Snow depth</span><input id="level" type="range" min="0" max="1" step="0.01" value="0"></label>
+</div>
+<script type="module" src="./demo/main.js"></script>
+</body>
+</html>
