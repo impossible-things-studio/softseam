@@ -2,6 +2,10 @@
 
 Put a stone in the snow and it looks like two things. Put it there with softseam and it looks like one.
 
+![A stone dragged through the snow with the snow following it, then deeper snow, a rising tide and growing moss](docs/softseam.webp)
+
+(Recorded frame by frame, so don't read its smoothness as speed. The real numbers are under [What it costs](#what-it-costs).)
+
 ![The same stones, log and ring, separate on the left and grown together on the right](docs/before-after.jpg)
 
 A small library for [three.js](https://threejs.org) (WebGPU). It joins separate meshes to each other and to the ground while the page runs. No baking in Blender, no hand-painted edges. Drag a stone and the snow follows it.
