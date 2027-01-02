@@ -2,6 +2,8 @@
 
 You place the meshes. softseam takes care of what happens where they touch, live, in [three.js](https://threejs.org) WebGPU. It never moves your objects.
 
+**[Try it in your browser](https://impossible-things-studio.github.io/softseam/)**, with your own object if you like.
+
 - **Rocks** grow into one outcrop, with the layers, cracks and moss running from one into the next. Photo scans keep their own textures.
 - **Props** (a crate, a barrel, whatever your scene has) keep their hard shape and their own material. Dirt, moss, sand or snow settles where they meet something, and the line between them fades.
 - **Ground** comes up to meet things. There is grass, moss, soil, sand, desert dunes and snow.
@@ -26,6 +28,8 @@ No baking in Blender, no hand-painted edges. Drag a stone and the snow follows i
 
 ## Try it
 
+The [demo](https://impossible-things-studio.github.io/softseam/) runs in a WebGPU browser, such as a recent Chrome or Edge. To run it on your own computer:
+
 ```sh
 npm install
 npm run dev
@@ -33,12 +37,13 @@ npm run dev
 
 Open the address it prints in a WebGPU browser.
 
+- **Add your object**. Pick a `.glb`, or drop one on the page where you want it. Then drag it against a stone, and try it in the other places. The file stays on your computer. It may have up to 12 materials and 500,000 triangles, it's scaled to fit the scene, and animation isn't played.
 - **Rock**. Drag the loose stone on the right into the outcrop. Watch the linked count, vary the layer tilt, then check **Blend mask** for the material transition. Compare **Separate** and **Joined** from the same angle.
 - **Grass**. Open **Textures** to load local grass and soil colour images. Switch off 3D blades to inspect the projections. Drag a stone through the grass and clear the tracks to see it regrow.
 - **Alpine**. Carve a trail between two cairns. The left stack has ten separate meshes above the same patch of snow.
 - **Snow**, **Shore** and **Moss** retain the original test scene.
 
-The demo has no scans or props in it yet. Those are in the [guide](docs/FORMATIONS.md).
+How to use props and photo scans in your own scene is in the [guide](docs/FORMATIONS.md).
 
 ![Snow, a shore and moss](docs/places.jpg)
 
@@ -169,6 +174,7 @@ Run `npm test` for CPU checks, `npm run build` for the demo build, and open [the
 - Christer Ericson's *Real-Time Collision Detection* for the nearest point on a triangle.
 - [weathered-shaders](https://github.com/TonyFyled/weathered-shaders) by TonyFyled (MIT) for the order in which damp, dirt, dust and rust lie on a prop.
 - Ohlsson and Seipel, [Real-time Rendering of Accumulated Snow](https://ep.liu.se/ecp/013/007/ecp01307.pdf), for finding out from above where snow lies.
+- [three-gltf-viewer](https://github.com/donmccurdy/three-gltf-viewer) by Don McCurdy (MIT) for how the demo opens a dropped file.
 - The rest of what was read and used, with licences, is in [`docs/RESEARCH.md`](docs/RESEARCH.md).
 - [three.js](https://threejs.org), of course.
 

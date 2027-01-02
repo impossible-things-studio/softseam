@@ -16,8 +16,11 @@
 	<h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33Q2 32 4 27L8 23Q11 20 16 21L31 22Q37 23 38 28Q39 33 34 33ZM10 19Q6 18 8 14L12 11Q15 9 22 10L30 13Q35 17 30 19ZM15 8Q12 7 16 4Q20 1 24 3Q31 7 25 8Z"/></svg>softseam</h1>
 	<p><span id="hint">Drag a rock to join the layers.</span><br>Drag the background to orbit.</p>
 	<output id="connections"></output>
-	<a href="https://github.com/impossible-things-studio/softseam">GitHub &#8599;</a>
+	<div class="top"><button id="add">Add your object</button><a href="https://github.com/impossible-things-studio/softseam">GitHub &#8599;</a><small>Any .glb file. It stays on this device.</small></div>
+	<input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
 </header>
+<p id="told" role="alert"></p>
+<p id="drop" aria-hidden="true">Drop your .glb where you want it</p>
 <p id="note" role="status">Cutting stones</p>
 <div class="bar">
 
@@ -39,6 +42,7 @@
 			</section>
 		</details>
 		<button id="trail" hidden>Carve trail</button>
+		<button id="remove" hidden>Remove object</button>
 		<button id="clear">Clear tracks</button>
 		<button id="reset" title="Reset scene" aria-label="Reset scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
 	</div>

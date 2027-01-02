@@ -56,7 +56,7 @@ const turn = ( q, v ) => v.add( cross( q.xyz, cross( q.xyz, v ).add( v.mul( q.w 
 export function softseam( { ground, size = 4, unit = 1, wind = [ 0.8, 0.6 ], max: MAX = 64, cells: RES = 32, blend = null, tracks = null, drift = null, meet = null, fit = null, sun = null, rules = {}, looks = {} } ) {
 
 	if ( blend && ( ! Number.isFinite( blend.embed ?? 0.025 ) || blend.embed < 0 ) ) throw new RangeError( 'softseam: blend.embed must be finite and nonnegative' );
-	const PER = MAX_PLANES + ( blend ? 11 : 6 ), snowed = blend?.cover === 'snow', sandy = blend?.cover === 'sand', lies = snowed ? LOOKS.snow : sandy && ( looks.dunes ?? LOOKS.dunes ), fillLooks = ( blend?.fill || lies ) && { soil: lies || LOOKS.soil, moss: lies || LOOKS.moss, ...blend.fill }, COVER = fillLooks && { ...COVERS[ blend.cover ?? 'moss' ], ...blend.coverShape };
+	const PER = MAX_PLANES + ( blend ? 11 : 6 ), snowed = blend?.cover === 'snow', sandy = blend?.cover === 'sand', lies = snowed ? LOOKS.snow : sandy && ( looks.dunes ?? LOOKS.dunes ), fillLooks = ( blend?.fill || blend?.cover ) && { soil: lies || LOOKS.soil, moss: lies || LOOKS.moss, ...blend.fill }, COVER = fillLooks && { ...COVERS[ blend.cover ?? 'moss' ], ...blend.coverShape };
 	let groups = [];
 	const RULE = Object.fromEntries( Object.entries( { ...RULES, ...rules } ).map( ( [ k, v ] ) => [ k, { ...v } ] ) ), LOOK = { ...LOOKS, ...looks };
 	const pieces = [], bricks = [], kinds = [], loose = [], caught = []; let brickTexture = null;
