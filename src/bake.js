@@ -5,7 +5,7 @@
 // 3. inside or outside: count the skins crossed along x, y and z; two votes out of three win
 
 /** closest squared distance from p to triangle abc (Christer Ericson, Real-Time Collision Detection, 5.1.5) */
-function dist2( T, o, px, py, pz ) {
+function dist2( T, o, px, py, pz, weights ) {
 
 	const ax = T[ o ], ay = T[ o + 1 ], az = T[ o + 2 ];
 	const abx = T[ o + 3 ] - ax, aby = T[ o + 4 ] - ay, abz = T[ o + 5 ] - az;
@@ -38,13 +38,14 @@ function dist2( T, o, px, py, pz ) {
 
 	}
 
+	if ( weights ) { weights[ 0 ] = 1 - v - w; weights[ 1 ] = v; weights[ 2 ] = w; }
 	const x = apx - abx * v - acx * w, y = apy - aby * v - acy * w, z = apz - abz * v - acz * w;
 	return x * x + y * y + z * z;
 
 }
 
 /** geometry: a closed BufferGeometry. res: cells a side. Returns { res, min, size, data } with data = [ out.x, out.y, out.z, distance ] per cell */
-export function bake( geometry, res = 40 ) {
+export function bake( geometry, res = 40, { surfaceUV = false } = {} ) {
 
 	const pos = geometry.getAttribute( 'position' ), index = geometry.index, n = ( index ? index.count : pos.count ) / 3;
 	const T = new Float32Array( n * 9 ), lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
@@ -139,6 +140,30 @@ export function bake( geometry, res = 40 ) {
 
 	}
 
-	return { res, min, size, data };
+	const result = { res, min, size, data };
+	if ( surfaceUV ) {
+
+		// Per-voxel nearest point in the original UV chart. Resolve colour
+		// before trilinear filtering so unrelated UV islands never interpolate.
+		const uv = geometry.getAttribute( 'uv' ), weights = new Float64Array( 3 );
+		if ( ! uv ) throw new Error( 'softseam: surfaceUV requires texture coordinates' );
+		const coords = new Float32Array( res ** 3 * 2 );
+		for ( let k = 0; k < res; k ++ ) for ( let j = 0; j < res; j ++ ) for ( let i = 0; i < res; i ++ ) {
+
+			const c = id( i, j, k ), t = near[ c ];
+			dist2( T, t * 9, at( 0, i ), at( 1, j ), at( 2, k ), weights );
+			for ( let v = 0; v < 3; v ++ ) {
+
+				const vertex = index ? index.getX( 3 * t + v ) : 3 * t + v;
+				coords[ 2 * c ] += weights[ v ] * uv.getX( vertex );
+				coords[ 2 * c + 1 ] += weights[ v ] * uv.getY( vertex );
+
+			}
+
+		}
+		result.surfaceUV = coords;
+
+	}
+	return result;
 
 }

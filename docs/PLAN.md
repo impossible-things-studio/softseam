@@ -1,7 +1,7 @@
 # softseam: build plan
 
 Separate pieces (rocks, props, ground, snow, water) that grow together at their joints, live, in three.js 0.187 WebGPU + TSL. MIT. No new packages.
-This is the plan as it was written before the build, so every cost in it is a guess. What came out differently: a pixel reads up to 8 pieces (not 4), and the README has the measured costs.
+This is the plan as it was written before the build, so every cost in it is a guess. The current implementation uses a bit grid and connected formations. See [the updated guide](FORMATIONS.md) and the README for measurements.
 
 **The one idea.** Every surface asks the same question at its world position P: "what is the joined shape here, and which pieces made it?" Because all skins evaluate the *same function of P* (same pieces, same order), two pieces agree at a joint by construction: shape, normal, colour and shade. Today that function is one exponential smooth minimum over all stones. The plan keeps the idea and changes the function: **pairwise, local, and decided by what meets what**.
 

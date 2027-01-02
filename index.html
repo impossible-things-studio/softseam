@@ -12,12 +12,36 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js", "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
 </head>
 <body>
-<header><h1>softseam</h1><p>Drag a stone. The ground follows.</p><a href="https://github.com/impossible-things-studio/softseam">Source on GitHub</a></header>
+<header>
+	<h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33Q2 32 4 27L8 23Q11 20 16 21L31 22Q37 23 38 28Q39 33 34 33ZM10 19Q6 18 8 14L12 11Q15 9 22 10L30 13Q35 17 30 19ZM15 8Q12 7 16 4Q20 1 24 3Q31 7 25 8Z"/></svg>softseam</h1>
+	<p><span id="hint">Drag a rock to join the layers.</span><br>Drag the background to orbit.</p>
+	<output id="connections"></output>
+	<a href="https://github.com/impossible-things-studio/softseam">GitHub &#8599;</a>
+</header>
 <p id="note" role="status">Cutting stones</p>
 <div class="bar">
-	<div role="group" aria-label="Joints"><button data-join="0">Separate</button><button data-join="1">Grown together</button></div>
-	<div role="group" aria-label="Place"><button data-place="snow">Snow</button><button data-place="shore">Shore</button><button data-place="moss">Moss</button></div>
+
+	<div role="group" aria-label="Place"><button data-place="rock">Rock</button><button data-place="meadow">Grass</button><button data-place="alpine">Alpine</button><button data-place="snow">Snow</button><button data-place="shore">Shore</button><button data-place="moss">Moss</button></div>
 	<label><span id="what">Snow depth</span><input id="level" type="range" min="0" max="1" step="0.01" value="0"></label>
+	<label id="layers">Layer tilt<input id="dip" type="range" min="-0.55" max="0.55" step="0.01" value="0.14"></label>
+	<div role="group" aria-label="Joints"><button data-join="0">Separate</button><button data-join="1">Joined</button></div>
+	<div class="actions">
+		<button id="mask" aria-pressed="false">Blend mask</button>
+		<details id="textures" hidden>
+			<summary>Textures</summary>
+			<section>
+				<label>Grass<input data-map="grass" type="file" accept="image/*"></label>
+				<label>Soil<input data-map="soil" type="file" accept="image/*"></label>
+				<label>Tile size<input id="tile" type="range" min="0.18" max="2.5" value="0.65" step="0.01"></label>
+				<label><input id="blades" type="checkbox" checked>3D blades</label>
+				<button id="original">Restore colours</button>
+				<small id="mapStatus">Images stay on this device.</small>
+			</section>
+		</details>
+		<button id="trail" hidden>Carve trail</button>
+		<button id="clear">Clear tracks</button>
+		<button id="reset" title="Reset scene" aria-label="Reset scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+	</div>
 </div>
 <script type="module" src="./demo/main.js"></script>
 </body>

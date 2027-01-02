@@ -1,21 +1,61 @@
-:root { --paper: #f3efe6; --ink: #23262b; --soft: #ddd6c6; --ring: #2c62c9; --on-scene: #ffffff; --veil: rgb(18 24 34 / .45); --face: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
-html, body { margin: 0; height: 100%; overflow-x: clip; overflow-y: clip; background: var(--ink); font: 500 16px/1.4 var(--face); }
+:root { --paper: #fffaf1; --ink: #192437; --soft: #e9e3db; --face: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); font: 500 16px/1.4 var(--face); }
 canvas { position: fixed; inset: 0; display: block; touch-action: none; }
-header { position: fixed; top: 24px; left: 28px; max-width: 30ch; color: var(--on-scene); text-shadow: 0 1px 14px var(--veil), 0 1px 2px var(--veil); pointer-events: none; }
-h1 { margin: 0; font: 700 40px/1 var(--face); letter-spacing: -.02em; }
-header p { margin: 8px 0 6px; font-size: 18px; }
-header a { color: inherit; pointer-events: auto; text-underline-offset: 4px; display: inline-block; padding: 6px 0; }
+header { position: fixed; inset: 0 0 auto; padding: 24px 30px 32px; color: var(--ink); pointer-events: none; background: linear-gradient(#fffaf154,transparent); }
+h1 { display: flex; align-items: center; gap: 9px; margin: 0; font: 700 38px/1 var(--face); letter-spacing: -.045em; }
+h1 svg { width: 38px; fill: currentColor; }
+header p { margin: 9px 0; max-width: 30ch; text-shadow: 0 1px 8px white; }
+header a { position: absolute; right: 30px; top: 26px; pointer-events: auto; color: inherit; text-decoration: none; font-weight: bold; padding: 8px 14px; background: #fffaf1cf; border-radius: 10px; }
+header a:hover { background: var(--paper); }
 #note { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: 40ch; padding: 14px 20px; background: var(--paper); color: var(--ink); border-radius: 8px; }
-#note:empty { display: none; }
-.bar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; max-width: calc(100% - 24px); box-sizing: border-box; padding: 8px; background: var(--paper); color: var(--ink); border-radius: 12px; box-shadow: 0 8px 28px var(--veil); }
+#note:empty, [hidden] { display: none; }
+.bar { position: fixed; left: 50%; bottom: max(22px,env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 8px; background: var(--paper); color: var(--ink); border-radius: 16px; box-shadow: 0 8px 30px #15213836,0 1px 3px #15213820; font-size: 15px; }
 .bar div { display: flex; gap: 2px; }
-button { font: inherit; color: inherit; background: none; border: 0; border-radius: 7px; min-height: 44px; padding: 0 14px; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 9px; min-height: 42px; padding: 0 12px; cursor: pointer; transition: background .15s; }
 button:hover { background: var(--soft); }
 button:active { transform: translateY(1px); }
 button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-label { display: flex; align-items: center; gap: 12px; padding: 0 12px; min-height: 44px; }
-#what { min-width: 5.6em; text-align: right; }
-input { accent-color: var(--ink); width: 150px; }
-:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-::selection { background: var(--ink); color: var(--paper); }
-@media (max-width: 620px) { header { top: 16px; left: 18px; } h1 { font-size: 32px; } header p { font-size: 16px; } .bar { bottom: 12px; gap: 4px; } button { padding: 0 11px; } }
+#trail { background: #ffc18e; font-weight: 700; min-width: 100px; }
+#trail:hover { background: #ffac69; }
+#reset svg { width: 18px; display: block; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+label { display: flex; align-items: center; gap: 10px; padding: 0 18px; height: 28px; border-inline: 1px solid #dbd8d2; }
+input { accent-color: var(--ink); width: 112px; cursor: pointer; }
+:focus-visible { outline: 3px solid #2c62c9; outline-offset: 2px; }
+@media (max-width: 1100px) {
+	.bar { max-width: min(620px,100% - 24px); }
+	label { border: 0; padding: 0; }
+}
+@media (max-width: 580px) {
+	header { padding: 16px 18px; }
+	h1 { font-size: 30px; gap: 6px; } h1 svg { width: 30px; }
+	header a { top: 15px; right: 16px; padding: 6px 10px; }
+	header p { max-width: 25ch; font-size: 15px; }
+	.bar { bottom: max(12px,env(safe-area-inset-bottom)); gap: 3px 7px; font-size: 14px; }
+	button { padding: 0 8px; min-height: 38px; }
+	label { display: flex; gap: 6px; height: auto; font-size: 13px; }
+	.bar div:first-child { width: 100%; justify-content: center; }
+	input { width: 72px; margin: 1px; }
+}
+@media (max-height: 500px) {
+	header p { display: none; }
+	header { padding: 12px 18px; }
+	header a { top: 12px; }
+	.bar { bottom: 8px; padding: 5px; }
+	button { min-height: 32px; }
+}
+
+#mask[aria-pressed="true"] { background: #58edb7; color: var(--ink); }
+
+#connections { font-size: 14px; font-weight: bold; }
+@media (min-width: 1101px) { body[data-place="rock"] label { padding: 0 10px; } body[data-place="rock"] input { width: 88px; } }
+@media (max-width: 580px) { .bar div:first-child button { padding: 0 7px; } #layers { order: 0; } }
+
+#textures summary { line-height: 42px; font-weight: bold; cursor: pointer; padding: 0 10px; background: #dae7b8; border-radius: 9px; }
+#textures section { position: absolute; bottom: calc(100% + 10px); right: 0; background: var(--paper); border-radius: 16px; box-shadow: 0 6px 20px #15213836; padding: 15px; max-width: calc(100vw - 60px); }
+#textures label { padding: 4px 0; border: 0; justify-content: space-between; font-size: 14px; }
+#textures input[type=file] { width: 185px; }
+#textures input[type=checkbox] { width: auto; margin: 0; }
+#textures label:has(#blades) { justify-content: start; }
+#mapStatus { display: block; max-width: 245px; overflow-wrap: anywhere; }
+@media (max-width: 1180px) and (min-width: 581px) { .bar { max-width: min(680px,100% - 24px); } }
+@media (max-width: 580px) { .bar div:first-child button { padding: 0 6px; font-size: 13px; } .bar div:first-child { flex-wrap: wrap; } }

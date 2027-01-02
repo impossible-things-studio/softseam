@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { Mesh } from 'three/webgpu';
+import { neighbours } from '../src/neighbours.js';
+import { randomStone, softseam } from '../src/softseam.js';
+
+const grid = neighbours( 4, 65 ), image = grid.cells.image;
+const a = { at: { x: 0, z: 0 }, scale: 1, ball: 0.1, reach: 0.1, foot: grid.ways.map( () => 0.1 ) };
+const center = ( image.width * image.height + image.width ) / 2;
+const words = () => Array.from( image.data.slice( center, center + 3 ) );
+for ( let i = 0; i < 65; i ++ ) grid.move( i, a );
+assert.deepEqual( words(), [ 0xffffffff, 0xffffffff, 1 ] );
+a.at.x = 1;
+for ( const i of [ 0, 31, 32, 63, 64 ] ) grid.move( i, a );
+assert.deepEqual( words(), [ 0x7ffffffe, 0x7ffffffe, 0 ] );
+a.at.x = 0;
+grid.move( 31, a );
+assert.deepEqual( words(), [ 0xfffffffe, 0x7ffffffe, 0 ] );
+assert.equal( neighbours( 4, 64 ).cells.image.data.byteLength, 72 * 1024 );
+
+const ground = { kind: 'snow', height: () => 0 }, seam = softseam( { ground } );
+assert.equal( seam.tracks, undefined );
+assert.equal( seam.update(), false );
+const mesh = seam.add( new Mesh( randomStone( 1 ) ) );
+assert.equal( seam.update(), true );
+assert.equal( seam.update(), false );
+mesh.position.x = 1;
+assert.equal( seam.update(), true );
+assert.equal( seam.update(), false );
+
+let dispatches = 0;
+const renderer = { compute: () => dispatches ++ };
+assert.throws( () => softseam( { ground, tracks: {} } ), /renderer/i );
+assert.throws( () => softseam( { ground, tracks: { renderer, resolution: 0 } } ), /resolution/ );
+const tracked = softseam( { ground, tracks: { renderer } } );
+const stone = tracked.add( new Mesh( mesh.geometry ) );
+tracked.update();
+tracked.update();
+stone.position.z = 1;
+tracked.update( { stamp: false } );
+assert.equal( dispatches, 0 );
+stone.position.z = 2;
+tracked.update();
+tracked.update();
+assert.equal( dispatches, 1 );
+tracked.tracks.clear();
+assert.equal( dispatches, 2 );
+console.log( '65 neighbours, moves, idle frames, teleports and clear passed' );
